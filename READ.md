@@ -35,9 +35,9 @@ Commands
 
     take keycard
 
-    use keycard / escape
+    use keycard / escape 
 
-    look
+    look (very important, or else I make the command for nothing)
 
     inventory
 

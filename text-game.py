@@ -23,7 +23,7 @@ while game_running == True:
     print(f"Battery remaining: {battery}")
     
     command = input("> ").lower().strip()
-    if command not in ["help", "?", "inventory", "quit"]:
+    if command not in ["help", "?", "inventory", "quit", "look"]:
             battery -= 1
     if battery >0 and battery <= 5:
         print("WARNING: Backup battery critical.")
@@ -99,8 +99,7 @@ while game_running == True:
                 pin = input("Enter 4-digit PIN: ").strip()
                 if pin == "7394":
                     safe_unlocked = True
-                    inventory.append("keycard")
-                    print("The safe pops open u and grab the keycard")
+                    print("The safe pops open u and there is a keycard inside.")
                 else:
                     print("Access denied.")
         else:
@@ -115,6 +114,37 @@ while game_running == True:
         print("Movement: go north, go south, go east, go west/ west ,east ,south ,north")
         print("Items and puzzles: take fuse, use fuse, read note, open safe, take keycard")
         print("Escape and Utilities: use keycard/escape, inventory, help, quit")
+    elif command == "look":
+        if current_room == "control_room":
+            status = "power on" if power_restored else "power off"
+            print(f"Exits: west, north, east. Status: {status}")
+        elif current_room == "storage_closet":
+            fuse_text = "Item: fuse." if (not power_restored and "fuse" not in inventory) else "Item: none."
+            print(f"Exit: east. {fuse_text}")
+        elif current_room == "server_room":
+            print("Exit: south. Item: sticky note.")
+        elif current_room == "Security Office":
+            if not power_restored:
+                print("Exits: west south. Status: dark/locked (needs power).")
+            elif "keycard" in inventory:
+                print("Exits: west, south. Status: powered, safe opened.")
+            elif safe_unlocked:
+                print("Exits: west, south. Status: powered, keycard visible.")
+            else:
+                print("Exits: west, south. Status: powered, locked safe.")
+        elif current_room == "Main Airlock":
+            print("Exits: north. Status: locked door (needs keycard).")
+    elif command == "take keycard" or command == "grab keycard":
+        if current_room != "security_office":
+            print("There is no keycard here")
+        elif not safe_unlocked:
+            print("The safe is still locked.")
+        elif "keycard" in inventory:
+            print("You already took the keycard")
+        else:
+            inventory.append("keycard")
+            print("You picked up the keycard")
+
 
     else:
         print("Unknown command.")
