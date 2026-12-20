@@ -7,6 +7,7 @@ inventory = []
 game_running = True
 power_restored = False
 safe_unlocked = False
+battery = 25
 
 while game_running == True:
     if current_room == "control_room":
@@ -19,7 +20,11 @@ while game_running == True:
         print("You are in the Server Room. Loud cooling fans hum beside tall black server racks. A yellow sticky note is taped to Rack #4.\nExits: south")
     elif current_room == "main_airlock":
         print("You are in the Main Airlock. A massive steel blast door blocks your escape, with a glowing green card reader mounted beside it.\nExits: north")
+    print("Battery remaining: {battery}")
+    
     command = input("> ").lower().strip()
+    if command not in ["help", "?", "inventory", "quit"]:
+            battery -= 1
     if command == "quit":
         game_running = False
         print("Goodbye G")
@@ -84,6 +89,38 @@ while game_running == True:
             print("Yellow sticker had a PIN 7394")
         else:
             print("There's no note to read here.")
+    elif command == "open safe" or command == "unlock safe" or command == "use safe":
+        if current_room == "security_office":
+            if safe_unlocked == True:
+                print("Safe is already opened")
+            else:
+                pin = input("Enter 4-digit PIN: ").strip()
+                if pin == "7394":
+                    safe_unlocked = True
+                    inventory.append("keycard")
+                    print("The safe pops open u and grab the keycard")
+                else:
+                    print("Access denied.")
+        else:
+            print("There's no safe here.")
+    elif command == "use keycard" or command == "escape" or command == "open door":
+        if current_room == "main_airlock" and "keycard" in inventory:
+            print("VICTORY! The blast door unseals and u escape through sector 7 <:0")
+            game_running = False
+        else:
+            print("You need the keycard at Main Airlock card reader.")
+    elif command == "help" or command == "?":
+        print("Movement: go north, go south, go east, go west/ west ,east ,south ,north")
+        print("Items and puzzles: take fuse, use fuse, read note, open safe, take keycard")
+        print("Escape and Utilities: use keycard/escape, inventory, help, quit")
+
+    else:
+        print("Unknown command.")
+    if battery <= 0 and game_running == True:
+        print("Your backup battery dies. Sector 7 goes pitch black. GAME OVER.")
+        game_running = False
+        
+        
     
 
             
