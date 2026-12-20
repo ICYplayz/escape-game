@@ -23,7 +23,7 @@ while game_running == True:
     print(f"Battery remaining: {battery}")
     
     command = input("> ").lower().strip()
-    if command not in ["help", "?", "inventory", "quit", "look"]:
+    if command not in ["help", "?", "inventory", "quit", "look", "inv", "i"]:
             battery -= 1
     if battery >0 and battery <= 5:
         print("WARNING: Backup battery critical.")
@@ -113,7 +113,7 @@ while game_running == True:
     elif command == "help" or command == "?":
         print("Movement: go north, go south, go east, go west/ west ,east ,south ,north")
         print("Items and puzzles: take fuse, use fuse, read note, open safe, take keycard")
-        print("Escape and Utilities: use keycard/escape, inventory, help, quit")
+        print("Escape and Utilities: use keycard/escape, inventory, help, quit, look")
     elif command == "look":
         if current_room == "control_room":
             status = "power on" if power_restored else "power off"
@@ -123,7 +123,7 @@ while game_running == True:
             print(f"Exit: east. {fuse_text}")
         elif current_room == "server_room":
             print("Exit: south. Item: sticky note.")
-        elif current_room == "Security Office":
+        elif current_room == "security_office":
             if not power_restored:
                 print("Exits: west south. Status: dark/locked (needs power).")
             elif "keycard" in inventory:
@@ -132,7 +132,7 @@ while game_running == True:
                 print("Exits: west, south. Status: powered, keycard visible.")
             else:
                 print("Exits: west, south. Status: powered, locked safe.")
-        elif current_room == "Main Airlock":
+        elif current_room == "main_airlock":
             print("Exits: north. Status: locked door (needs keycard).")
     elif command == "take keycard" or command == "grab keycard":
         if current_room != "security_office":
@@ -151,7 +151,7 @@ while game_running == True:
     if battery <= 0 and game_running == True:
         print("Your backup battery dies. Sector 7 goes pitch black. GAME OVER.")
         game_running = False
-print(f"current_room = {current_room}, Remaining battery = {battery} and Inventory = [{inventory}]")
+print(f"current_room = {current_room}, Remaining battery = {battery} and Inventory = {inventory}")
         
     
 
