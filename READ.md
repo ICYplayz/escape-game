@@ -1,15 +1,50 @@
-    elif command == "open safe" or command == "unlock safe" or command == "use safe":
-        if current_room == "security_office":
-            print("You unlocked the safe.")
-        else:
-            print("There's no safe here.")
-        if safe_unlocked == True:
-            print("Safe is already opened")
-        else:
-            pin = input("Enter 4-digit PIN").strip()
-            if pin == "7394":
-                safe_unlocked = True
-                inventory.append("keycard")
-                print("The safe pops open u and grab the keycard")
-            else:
-                print("Access denied.")
+## Sector 7 Map
+
+```text
+                    [ Server Room ]
+                           |
+[ Storage Closet ] - [ Control Room ] - [ Security Office ]
+                                                |
+                                         [ Main Airlock ]
+
+
+Instructions about each rooms:
+Rooms
+
+    Storage Closet (W): Holds the replacement fuse (take fuse).
+
+    Control Room (Center): Main hub where you restore facility power (use fuse) and head north to the Server Room.
+
+    Server Room (N): Contains the note with the 4-digit PIN (read note).
+
+    Security Office (E): Houses the locked safe once power is restored (open safe, take keycard).
+
+    Main Airlock (S): Final exit requiring the keycard to escape (use keycard / escape).
+
+Commands
+
+    go [dir] (north, south, east, west)
+
+    take fuse
+
+    use fuse
+
+    read note
+
+    open safe
+
+    take keycard
+
+    use keycard / escape
+
+    look
+
+    inventory
+
+    help
+
+    quit
+
+
+
+Hope you enjoyed playing the game ! :>

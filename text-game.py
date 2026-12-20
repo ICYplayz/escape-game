@@ -20,11 +20,13 @@ while game_running == True:
         print("You are in the Server Room. Loud cooling fans hum beside tall black server racks. A yellow sticky note is taped to Rack #4.\nExits: south")
     elif current_room == "main_airlock":
         print("You are in the Main Airlock. A massive steel blast door blocks your escape, with a glowing green card reader mounted beside it.\nExits: north")
-    print("Battery remaining: {battery}")
+    print(f"Battery remaining: {battery}")
     
     command = input("> ").lower().strip()
     if command not in ["help", "?", "inventory", "quit"]:
             battery -= 1
+    if battery >0 and battery <= 5:
+        print("WARNING: Backup battery critical.")
     if command == "quit":
         game_running = False
         print("Goodbye G")
@@ -119,7 +121,7 @@ while game_running == True:
     if battery <= 0 and game_running == True:
         print("Your backup battery dies. Sector 7 goes pitch black. GAME OVER.")
         game_running = False
-        
+print(f"current_room = {current_room}, Remaining battery = {battery} and Inventory = [{inventory}]")
         
     
 
